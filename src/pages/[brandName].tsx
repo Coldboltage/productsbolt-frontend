@@ -189,33 +189,57 @@ interface Product {
   inStock: boolean;
 }
 
+// Rendered when the brand call could not be completed (upstream down, rate
+// limited, timed out). The page must still render with a defined brandInfo,
+// because the component dereferences it, and it must never be a cached 404:
+// the brand may well exist.
+const brandInfoFallback = (urlSafeName: string): HomeProps["brandInfo"] => ({
+  urlSafeName,
+  name: urlSafeName,
+  description: "",
+});
+
 export const getStaticProps: GetStaticProps = async (context) => {
   const brandName = context.params?.brandName as string;
-  const res = await fetch(
-    `http://${process.env.API_IP}:3000/product/find-all-product-only-by-brand-with-pages/${brandName}`,
-    {
-      headers: {
-        Authorization: `Bearer ${process.env.API_KEY ?? ""}`,
-      },
-    },
-  );
-  const brandInfoResponse = await fetch(
-    `http://${process.env.API_IP}:3000/brand/find-one-by-url-safe-name/${brandName}`,
-    {
-      headers: {
-        Authorization: `Bearer ${process.env.API_KEY ?? ""}`,
-      },
-    },
-  );
+  const headers = {
+    Authorization: `Bearer ${process.env.API_KEY ?? ""}`,
+  };
 
-  if (!res.ok) {
-    return { props: { products: [] }, revalidate: 3600 };
+  let res: Response | null = null;
+  let brandInfoResponse: Response | null = null;
+  try {
+    [res, brandInfoResponse] = await Promise.all([
+      fetch(
+        `http://${process.env.API_IP}:3000/product/find-all-product-only-by-brand-with-pages/${brandName}`,
+        { headers },
+      ),
+      fetch(
+        `http://${process.env.API_IP}:3000/brand/find-one-by-url-safe-name/${brandName}`,
+        { headers },
+      ),
+    ]);
+  } catch {
+    throw new Error("API is not reachable");
+  }
+
+  // Only a definitive "no such brand" answer from a brand-scoped lookup may
+  // become notFound. Under fallback: "blocking" that result is cached, so a
+  // 500/503/rate limit must never be treated as "this brand does not exist".
+  if (res?.status === 404 || brandInfoResponse?.status === 404) {
+    return { notFound: true, revalidate: 60 };
+  }
+
+  // Transient failure: render safely with empty products so the page cannot
+  // throw, and retry shortly instead of caching for an hour.
+  if (!res?.ok || !brandInfoResponse?.ok) {
+    return {
+      props: { products: [], brandInfo: brandInfoFallback(brandName) },
+      revalidate: 60,
+    };
   }
 
   const products: Product[] = await res.json();
   const brandInfoJson = await brandInfoResponse.json();
-
-  console.log(products[0]);
 
   // console.log(products);
 

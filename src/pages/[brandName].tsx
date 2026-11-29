@@ -242,8 +242,6 @@ export const getStaticProps: GetStaticProps = async (context) => {
   const products: Product[] = await res.json();
   const brandInfoJson = await brandInfoResponse.json();
 
-  console.log(products[0]);
-
   // console.log(products);
 
   return {

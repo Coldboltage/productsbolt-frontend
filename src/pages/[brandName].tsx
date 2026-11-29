@@ -219,8 +219,7 @@ export const getStaticProps: GetStaticProps = async (context) => {
       ),
     ]);
   } catch {
-    // Network/DNS/timeout: upstream unreachable, so no opinion on whether the
-    // brand exists. Falls into the transient branch below.
+    throw new Error("API is not reachable");
   }
 
   // Only a definitive "no such brand" answer from a brand-scoped lookup may

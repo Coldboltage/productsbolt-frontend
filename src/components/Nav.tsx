@@ -65,7 +65,7 @@ const Nav = () => {
         </div>
       </div>
 
-      <div>
+      <div className="pr-2">
         <Link href="/contact">
           <IoMail className="h-8 w-auto md:h-5" size={32} />{" "}
         </Link>

@@ -322,30 +322,31 @@ const ProductPage = (props: ProductPageProps) => {
                 />
               </div>
             </div>
-            <ul className="divide-y divide-slate-700/70 overflow-hidden rounded-md border border-slate-700/80">
-              {/* Header */}
-              <li className="bg-slate-900/70">
-                <div className="grid grid-cols-4 px-2 py-3 text-center text-xs font-semibold text-slate-300 md:grid-cols-4 md:text-lg">
-                  <p>Shop Name</p>
-                  <p>Location</p>
-                  {/* <p>Euro</p> */}
-                  <p>Original Price</p>
-                  <p>Euro Price</p>
-                  {/* <p>Taxed Original Price</p> */}
-                </div>
-              </li>
-              <li className="flex justify-center bg-slate-900/40 text-center">
-                <p className="my-2 text-[11px] text-slate-400/80 italic">
-                  Sorted by estimated total for your location. EUR prices use
-                  hourly exchange rates. VAT, shipping and retailer fees may
-                  apply at checkout.
-                </p>
-              </li>
+            <section className="divide-y divide-slate-700/70 overflow-hidden rounded-md border border-slate-700/80">
+              <ul>
+                {/* Header */}
+                <li className="bg-slate-900/70">
+                  <div className="grid grid-cols-4 px-2 py-3 text-center text-xs font-semibold text-slate-300 md:grid-cols-4 md:text-lg">
+                    <p>Shop Name</p>
+                    <p>Location</p>
+                    {/* <p>Euro</p> */}
+                    <p>Original Price</p>
+                    <p>Euro Price</p>
+                    {/* <p>Taxed Original Price</p> */}
+                  </div>
+                </li>
+                <li className="flex justify-center bg-slate-900/40 text-center px-3 md:px-0">
+                  <p className="my-2 text-[11px] text-slate-400/80 italic">
+                    Sorted by estimated total for your location. EUR prices use
+                    hourly exchange rates. VAT, shipping and retailer fees may
+                    apply at checkout.
+                  </p>
+                </li>
 
-              {pagesSorted.map((webpage: WebPage) => (
-                <li
-                  key={webpage.id}
-                  className="
+                {pagesSorted.map((webpage: WebPage) => (
+                  <li
+                    key={webpage.id}
+                    className="
                 odd:bg-slate-900/60
                 even:bg-slate-800/40
                 hover:bg-slate-700/60
@@ -353,59 +354,59 @@ const ProductPage = (props: ProductPageProps) => {
                  text-[12px]
                  md:text-sm
                 "
-                >
-                  <Link
-                    href={webpage.url}
-                    className="grid text-center md:text-left grid-cols-4 md:grid-cols-4 px-2 py-2 items-center"
                   >
-                    <div className="pl-2">{webpage.shop.name}</div>
-                    <div className="text-xs pl-2">
-                      <span className="hidden md:inline-block">
-                        {webpage.shop.city} - {webpage.shop.province} -
-                      </span>{" "}
-                      <span>
-                        {" "}
-                        {webpage.shop.country} {` `}
-                        <ReactCountryFlag
-                          countryCode={webpage.shop.country}
-                          svg
-                        />
-                      </span>
-                    </div>
-                    <div className="font-semibold md:block pl-2">
-                      <span>
-                        {" "}
-                        {formatCurrency(
-                          +webpage.price,
-                          webpage.shop.currency,
-                          webpage.shop.country,
-                        )}
-                        {"  "}
-                      </span>
+                    <Link
+                      href={webpage.url}
+                      className="grid text-center md:text-left grid-cols-4 md:grid-cols-4 px-2 py-2 items-center"
+                    >
+                      <div className="pl-2">{webpage.shop.name}</div>
+                      <div className="text-xs pl-2">
+                        <span className="hidden md:inline-block">
+                          {webpage.shop.city} - {webpage.shop.province} -
+                        </span>{" "}
+                        <span>
+                          {" "}
+                          {webpage.shop.country} {` `}
+                          <ReactCountryFlag
+                            countryCode={webpage.shop.country}
+                            svg
+                          />
+                        </span>
+                      </div>
+                      <div className="font-semibold md:block pl-2">
+                        <span>
+                          {" "}
+                          {formatCurrency(
+                            +webpage.price,
+                            webpage.shop.currency,
+                            webpage.shop.country,
+                          )}
+                          {"  "}
+                        </span>
 
-                      <span className="text-[10px] text-slate-300/90">
-                        {webpage.shop.vatShown
-                          ? "VAT included"
-                          : "Tax not included"}
-                      </span>
-                    </div>
-                    <div className="pl-2 flex flex-col sm:inline-block ">
-                      <span className="font-semibold mr-1">
-                        €{webpage.euroPrice}
-                      </span>
-                      <span className="text-[8px] text-slate-400/80 sm:text-[10px]">
-                        {" "}
-                        {userCountry &&
-                          userCurrency !== webpage.shop.currency &&
-                          `Est. €${+webpage.adjustedPriceEuro!} incl. VAT, excl. delivery`}
-                      </span>
-                    </div>
+                        <span className="text-[10px] text-slate-300/90">
+                          {webpage.shop.vatShown
+                            ? "VAT included"
+                            : "Tax not included"}
+                        </span>
+                      </div>
+                      <div className="pl-2 flex flex-col sm:inline-block ">
+                        <span className="font-semibold mr-1">
+                          €{webpage.euroPrice}
+                        </span>
+                        <span className="text-[8px] text-slate-400/80 sm:text-[10px]">
+                          {" "}
+                          {userCountry &&
+                            userCurrency !== webpage.shop.currency &&
+                            `Est. €${+webpage.adjustedPriceEuro!} incl. VAT, excl. delivery`}
+                        </span>
+                      </div>
 
-                    {/* <div className="font-semibold">
+                      {/* <div className="font-semibold">
                     €{webpage.adjustedPriceEuro} / €
                     {webpage.adjustedPriceEuroUpper}
                   </div> */}
-                    {/* <div className="font-semibold hidden md:block">
+                      {/* <div className="font-semibold hidden md:block">
                     {formatCurrency(
                       webpage.adjustedPrice ?? 0,
                       webpage.shop.currency,
@@ -423,10 +424,11 @@ const ProductPage = (props: ProductPageProps) => {
                       </>
                     )}
                   </div>{" "} */}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </section>
 
           <section id="faq" className="mx-auto mt-20 max-w-4xl pb-12">

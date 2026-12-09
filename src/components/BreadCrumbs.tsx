@@ -11,7 +11,7 @@ const BreadCrumbs = ({
 }) => {
   return (
     <nav aria-label="Breadcrumb" className="mb-4 min-w-0">
-      <ol className="flex flex-nowrap items-center gap-2 text-xs md:gap-3 md:text-[13px] text-slate-300">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs md:gap-x-3 md:text-[13px] text-slate-300">
         <li className="flex flex-none items-center">
           <Link
             href={`/brand`}

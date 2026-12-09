@@ -29,7 +29,7 @@ const BreadCrumbs = ({
             return (
               <li
                 key={`${element.text}-${index}`}
-                className={`flex items-center gap-2 md:gap-3 eclipse${
+                className={`flex items-center gap-2 md:gap-3 ${
                   last ? "min-w-0 flex-[1_1_0%]" : "flex-none"
                 }`}
               >
@@ -49,7 +49,7 @@ const BreadCrumbs = ({
                   <span
                     aria-current="page"
                     title={element.text}
-                    className={`min-w-0 eclipse text-slate-400`}
+                    className={`min-w-0 truncate text-slate-400`}
                   >
                     {element.text}
                   </span>

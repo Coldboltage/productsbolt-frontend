@@ -9,59 +9,52 @@ const BreadCrumbs = ({
 }: {
   breadcrumbElements: BreadcrumbElementsInterface[];
 }) => {
-  const breadcrumbGap = 2;
-  const mdBreadcumbGap = 2;
-
   return (
-    <div
-      className={`mb-4 flex items-center gap-${breadcrumbGap} md:gap-${mdBreadcumbGap} text-[10px] md:text-[12px] text-slate-300`}
-    >
-      <Link href={`/brand`} className="hover:text-white">
-        <IoMdList size={16} />
-      </Link>
-      {breadcrumbElements.map(
-        (element: BreadcrumbElementsInterface, index: number) => {
-          const last = index === breadcrumbElements.length - 1;
+    <nav aria-label="Breadcrumb" className="mb-4 min-w-0">
+      <ol className="flex flex-nowrap items-center gap-2 text-xs md:gap-3 md:text-[13px] text-slate-300">
+        <li className="flex flex-none items-center">
+          <Link
+            href={`/brand`}
+            aria-label="All brands"
+            className="hover:text-white"
+          >
+            <IoMdList size={16} />
+          </Link>
+        </li>
+        {breadcrumbElements.map(
+          (element: BreadcrumbElementsInterface, index: number) => {
+            const last = index === breadcrumbElements.length - 1;
 
-          return (
-            <div
-              key={`${element}-${index}`}
-              className={`flex items-center gap-${breadcrumbGap} md:gap-${mdBreadcumbGap}`}
-            >
-              {!last ? (
-                <>
-                  <FaChevronRight size={16} />
+            return (
+              <li
+                key={`${element.text}-${index}`}
+                className={`flex items-center gap-2 md:gap-3 ${
+                  last ? "min-w-0" : "flex-none"
+                }`}
+              >
+                <FaChevronRight size={12} className="flex-none text-slate-500" aria-hidden="true" />
+                {!last ? (
                   <Link
                     href={`/${element.link}`}
-                    className={`hover:text-white leading-none`}
+                    className={`whitespace-nowrap hover:text-white`}
                   >
                     {element.text}
                   </Link>
-                </>
-              ) : (
-                <>
-                  <FaChevronRight size={16} />
-                  <p className={`text-gray-300/80 leading-none`}>
+                ) : (
+                  <span
+                    aria-current="page"
+                    title={element.text}
+                    className={`min-w-0 truncate text-slate-400`}
+                  >
                     {element.text}
-                  </p>
-                </>
-              )}
-            </div>
-          );
-        },
-      )}
-      {/* <FaChevronRight />
-      <Link
-        href={`/${props.products.productUrlSafeName}`}
-        className="hover:text-white"
-      >
-        {props.products.productBrand}
-      </Link>{" "}
-      <FaChevronRight />
-      <p className="text-gray-300/80 disable">
-        {props.products.productName}
-      </p>{" "} */}
-    </div>
+                  </span>
+                )}
+              </li>
+            );
+          },
+        )}
+      </ol>
+    </nav>
   );
 };
 

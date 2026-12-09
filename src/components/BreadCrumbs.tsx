@@ -12,7 +12,7 @@ const BreadCrumbs = ({
 }) => {
   return (
     <nav aria-label="Breadcrumb" className="mb-4 min-w-0">
-      <ol className="flex max-h-[2.25rem] flex-wrap items-center gap-x-2 gap-y-1 overflow-hidden text-xs md:gap-x-3 md:text-[13px] text-slate-300">
+      <ol className="flex max-h-9 flex-wrap items-center gap-x-2 gap-y-1 overflow-hidden text-[10px] sm:text-xs md:gap-x-3 md:text-[13px] text-slate-300">
         <li className="flex flex-none items-center">
           <Link
             href={`/brand`}
@@ -29,11 +29,15 @@ const BreadCrumbs = ({
             return (
               <li
                 key={`${element.text}-${index}`}
-                className={`flex items-center gap-2 md:gap-3 ${
+                className={`flex items-center gap-2 md:gap-3 eclipse${
                   last ? "min-w-0 flex-[1_1_0%]" : "flex-none"
                 }`}
               >
-                <FaChevronRight size={12} className="flex-none text-slate-500" aria-hidden="true" />
+                <FaChevronRight
+                  size={12}
+                  className="flex-none text-slate-500"
+                  aria-hidden="true"
+                />
                 {!last ? (
                   <Link
                     href={`/${element.link}`}
@@ -45,7 +49,7 @@ const BreadCrumbs = ({
                   <span
                     aria-current="page"
                     title={element.text}
-                    className={`min-w-0 truncate text-slate-400`}
+                    className={`min-w-0 eclipse text-slate-400`}
                   >
                     {element.text}
                   </span>

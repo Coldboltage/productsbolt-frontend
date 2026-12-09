@@ -11,7 +11,10 @@ const Nav = () => {
           <Link className="pr-3 border-line" href="/">
             <FaHome className="h-5 w-auto md:h-5" size={28} />{" "}
           </Link>
-          <Link className="border-line pl-2 pr-2" href="/magic-the-gathering">
+          <Link
+            className="border-line px-2 py-3 -my-3"
+            href="/magic-the-gathering"
+          >
             <div className="flex flex-col gap-2 items-center ">
               <Image
                 className="h-4 w-auto md:h-5"

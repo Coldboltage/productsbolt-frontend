@@ -322,8 +322,8 @@ const ProductPage = (props: ProductPageProps) => {
                 />
               </div>
             </div>
-            <section className="divide-y divide-slate-700/70 overflow-hidden rounded-md border border-slate-700/80">
-              <ul>
+            <section className="overflow-hidden rounded-md border border-slate-700/80">
+              <ul className="divide-y divide-slate-700/70">
                 {/* Header */}
                 <li className="bg-slate-900/70">
                   <div className="grid grid-cols-4 px-2 py-3 text-center text-xs font-semibold text-slate-300 md:grid-cols-4 md:text-lg">

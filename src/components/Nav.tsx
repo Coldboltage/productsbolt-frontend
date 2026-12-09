@@ -5,7 +5,7 @@ import { IoMail } from "react-icons/io5";
 
 const Nav = () => {
   return (
-    <nav className={`flex justify-between items-center p-5 md:px-8`}>
+    <nav className={`grid grid-cols-[1fr_auto] items-center p-5 md:px-8`}>
       <div>
         <div className={`flex gap-2 md:gap-5 items-center`}>
           <Link className="pr-3 border-line" href="/">
@@ -65,7 +65,7 @@ const Nav = () => {
         </div>
       </div>
 
-      <div className="justify-self-end">
+      <div>
         <Link href="/contact">
           <IoMail className="h-8 w-auto md:h-5" size={32} />{" "}
         </Link>

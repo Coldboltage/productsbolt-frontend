@@ -1,3 +1,4 @@
+// Product trail: Home > Brand > Product.
 import { BreadcrumbElementsInterface } from "@/types/breadcrumbElements.types";
 import Link from "next/link";
 import React from "react";

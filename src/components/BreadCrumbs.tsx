@@ -30,7 +30,7 @@ const BreadCrumbs = ({
               <li
                 key={`${element.text}-${index}`}
                 className={`flex items-center gap-2 md:gap-3 ${
-                  last ? "min-w-0 flex-[1_1_0%]" : "flex-none"
+                  last ? "min-w-0 flex-[1_1_auto]" : "flex-none"
                 }`}
               >
                 <FaChevronRight
